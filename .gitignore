@@ -1,0 +1,12 @@
+# Binaries and runtime data
+bin/
+data/
+logs/
+*.exe
+
+# Go
+vendor/
+
+# IDE
+.idea/
+.vscode/

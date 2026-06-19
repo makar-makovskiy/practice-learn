@@ -1,0 +1,30 @@
+services:
+  broker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        CMD: broker
+    ports:
+      - "8080:8080"
+    volumes:
+      - broker-data:/app/data/broker
+    command: ["-addr", ":8080", "-data", "/app/data/broker"]
+
+  manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        CMD: manager
+    ports:
+      - "8081:8081"
+    volumes:
+      - manager-data:/app/data/manager
+    depends_on:
+      - broker
+    command: ["-addr", ":8081", "-registry", "/app/data/manager/registry.json"]
+
+volumes:
+  broker-data:
+  manager-data:
